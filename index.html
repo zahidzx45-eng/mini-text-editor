@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean, modern, and highly responsive single-page text editor application built with vanilla HTML, CSS, and JS. Save, load, and edit text files with autosave and dark mode.">
+  <title>ZenWrite // Responsive Mini Text Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hidden Input for opening files -->
+  <input type="file" id="file-selector" accept=".txt,.md,.json,.js,.css,.html" style="display: none;">
+
+  <!-- Application Header & Toolbar -->
+  <header class="app-header">
+    <div class="logo-container">
+      <div class="logo-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>ZenWrite</h1>
+        <span>Mini Text Editor</span>
+      </div>
+    </div>
+
+    <!-- Toolbar controls -->
+    <div class="toolbar">
+      <div class="filename-container">
+        <span>File:</span>
+        <input type="text" id="filename-input" class="filename-input" value="untitled.txt" placeholder="Filename" aria-label="File Name">
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Action Buttons -->
+      <button id="btn-new" class="btn" title="Create New File (Ctrl+N)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="12" y1="18" x2="12" y2="12"></line>
+          <line x1="9" y1="15" x2="15" y2="15"></line>
+        </svg>
+        <span>New</span>
+      </button>
+
+      <button id="btn-open" class="btn" title="Open Text File (Ctrl+O)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          <line x1="12" y1="11" x2="12" y2="17"></line>
+          <line x1="9" y1="14" x2="15" y2="14"></line>
+        </svg>
+        <span>Open</span>
+      </button>
+
+      <button id="btn-save" class="btn btn-primary" title="Save Text File (Ctrl+S)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Save</span>
+      </button>
+
+      <button id="btn-clear" class="btn btn-danger" title="Clear All Text">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+        <span>Clear</span>
+      </button>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Theme Switcher -->
+      <button id="btn-theme" class="btn btn-icon-only" title="Toggle Theme" aria-label="Toggle Theme">
+        <!-- Sun icon -->
+        <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon icon -->
+        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Canvas / Content -->
+  <main class="main-container">
+    <div class="editor-wrapper">
+      <div class="editor-card">
+        <textarea id="editor" class="text-editor" placeholder="Start typing your thoughts here..." spellcheck="false" aria-label="Text Editor Canvas"></textarea>
+      </div>
+    </div>
+  </main>
+
+  <!-- Status Bar / Footer -->
+  <footer class="status-bar">
+    <div class="status-stats">
+      <div class="stat-item">
+        Words: <span id="stat-words">0</span>
+      </div>
+      <div class="stat-item">
+        Characters: <span id="stat-chars">0</span>
+      </div>
+      <div class="stat-item">
+        Lines: <span id="stat-lines">1</span>
+      </div>
+      <div class="stat-item" title="Estimated time to read">
+        Reading Time: <span id="stat-readtime">0 min</span>
+      </div>
+    </div>
+
+    <div class="status-info">
+      <div id="autosave-badge" class="autosave-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Autosaved</span>
+      </div>
+      <div class="status-mode">
+        Press <kbd>Ctrl+S</kbd> to save
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Custom Confirmation Dialog Box -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-title">Unsaved Changes</h2>
+      <div class="modal-body" id="modal-message">
+        You have unsaved changes in your document. Are you sure you want to discard them?
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn">Cancel</button>
+        <button id="modal-confirm-btn" class="btn btn-primary">Discard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
