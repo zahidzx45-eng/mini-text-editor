@@ -3,82 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A clean, modern, and highly responsive single-page text editor application built with vanilla HTML, CSS, and JS. Save, load, and edit text files with autosave and dark mode.">
-  <title>ZenWrite // Responsive Mini Text Editor</title>
+  <meta name="description" content="PixelCraft - A modern web-based graphic editor and Figma/Canva clone with vector shapes, layers, grid snapping, gradients, and advanced canvas manipulation.">
+  <title>PixelCraft // Modern Vector Graphic Editor</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Hidden Input for opening files -->
-  <input type="file" id="file-selector" accept=".txt,.md,.json,.js,.css,.html" style="display: none;">
+  <!-- Hidden inputs for file actions -->
+  <input type="file" id="image-uploader" accept="image/*" style="display: none;">
+  <input type="file" id="project-loader" accept=".json" style="display: none;">
 
-  <!-- Application Header & Toolbar -->
-  <header class="app-header">
-    <div class="logo-container">
-      <div class="logo-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
+  <div class="app-layout">
+    
+    <!-- TOP TOOLBAR -->
+    <header class="top-toolbar">
+      <!-- Logo and Name -->
+      <div class="brand">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+            <path d="M12 2V22" />
+            <path d="M17 5L12 10L7 5" />
+            <path d="M7 19L12 14L17 19" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PixelCraft</h1>
+          <span class="version-tag">v1.0</span>
+        </div>
       </div>
-      <div class="logo-text">
-        <h1>ZenWrite</h1>
-        <span>Mini Text Editor</span>
+
+      <div class="divider"></div>
+
+      <!-- File and Project Actions -->
+      <div class="toolbar-group">
+        <button id="btn-new-canvas" class="btn" title="Create New Canvas">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+          <span class="btn-label">New</span>
+        </button>
+        <button id="btn-load-project" class="btn" title="Open Saved JSON Project">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>
+          <span class="btn-label">Open</span>
+        </button>
+        <button id="btn-save-project" class="btn" title="Save Project (LocalStorage & JSON)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          <span class="btn-label">Save</span>
+        </button>
       </div>
-    </div>
 
-    <!-- Toolbar controls -->
-    <div class="toolbar">
-      <div class="filename-container">
-        <span>File:</span>
-        <input type="text" id="filename-input" class="filename-input" value="untitled.txt" placeholder="Filename" aria-label="File Name">
+      <div class="divider"></div>
+
+      <!-- Undo / Redo & Clipboard Actions -->
+      <div class="toolbar-group">
+        <button id="btn-undo" class="btn btn-icon" title="Undo (Ctrl+Z)" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+        </button>
+        <button id="btn-redo" class="btn btn-icon" title="Redo (Ctrl+Y)" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="15 14 20 9 15 4"></polyline><path d="M4 20v-7a4 4 0 0 1 4-4h12"></path></svg>
+        </button>
+        <button id="btn-duplicate" class="btn btn-icon" title="Duplicate (Ctrl+D)" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        </button>
+        <button id="btn-delete" class="btn btn-icon btn-danger" title="Delete Object (Delete)" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        </button>
       </div>
 
-      <div class="divider" aria-hidden="true"></div>
+      <div class="divider"></div>
 
-      <!-- Action Buttons -->
-      <button id="btn-new" class="btn" title="Create New File (Ctrl+N)">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="12" y1="18" x2="12" y2="12"></line>
-          <line x1="9" y1="15" x2="15" y2="15"></line>
-        </svg>
-        <span>New</span>
-      </button>
+      <!-- Grid & Snapping options -->
+      <div class="toolbar-group">
+        <button id="btn-toggle-grid" class="btn btn-toggle active" title="Toggle Grid Background">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+          <span class="btn-label-collapse">Grid</span>
+        </button>
+        <button id="btn-toggle-snap" class="btn btn-toggle active" title="Toggle Snap to Grid">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 3a2 2 0 0 0-2 2v2a1 1 0 0 0 2 0V5h2a1 1 0 0 0 0-2H5zM21 5a2 2 0 0 0-2-2h-2a1 1 0 0 0 0 2h2v2a1 1 0 0 0 2 0V5zM5 21a2 2 0 0 0 2-2h-2v-2a1 1 0 0 0-2 0v2a2 2 0 0 0 2 2zM17 21h2a2 2 0 0 0 2-2v-2a1 1 0 0 0-2 0v2h-2a1 1 0 0 0 0 2zM12 2a1 1 0 0 0-1 1v18a1 1 0 0 0 2 0V3a1 1 0 0 0-1-1zM2 12a1 1 0 0 0 1 1h18a1 1 0 0 0 0-2H3a1 1 0 0 0-1 1z"/></svg>
+          <span class="btn-label-collapse">Snap</span>
+        </button>
+      </div>
 
-      <button id="btn-open" class="btn" title="Open Text File (Ctrl+O)">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-          <line x1="12" y1="11" x2="12" y2="17"></line>
-          <line x1="9" y1="14" x2="15" y2="14"></line>
-        </svg>
-        <span>Open</span>
-      </button>
+      <div class="divider"></div>
 
-      <button id="btn-save" class="btn btn-primary" title="Save Text File (Ctrl+S)">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-        <span>Save</span>
-      </button>
+      <!-- Zoom Options -->
+      <div class="toolbar-group zoom-controls">
+        <button id="btn-zoom-out" class="btn btn-icon" title="Zoom Out (Ctrl+Minus)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+        </button>
+        <span id="zoom-percentage">100%</span>
+        <button id="btn-zoom-in" class="btn btn-icon" title="Zoom In (Ctrl+Equals)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+        </button>
+        <button id="btn-zoom-reset" class="btn" title="Reset Zoom & Pan">Reset</button>
+      </div>
 
-      <button id="btn-clear" class="btn btn-danger" title="Clear All Text">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="3 6 5 6 21 6"></polyline>
-          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-        </svg>
-        <span>Clear</span>
-      </button>
+      <!-- Spacer to align remaining actions to the right -->
+      <div class="flex-spacer"></div>
 
-      <div class="divider" aria-hidden="true"></div>
+      <!-- Export Formats -->
+      <div class="toolbar-group">
+        <button id="btn-export-png" class="btn btn-primary" title="Export Design as PNG">PNG</button>
+        <button id="btn-export-jpeg" class="btn btn-primary" title="Export Design as JPEG">JPEG</button>
+      </div>
+
+      <div class="divider"></div>
 
       <!-- Theme Switcher -->
-      <button id="btn-theme" class="btn btn-icon-only" title="Toggle Theme" aria-label="Toggle Theme">
+      <button id="btn-theme-toggle" class="btn btn-icon theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
         <!-- Sun icon -->
-        <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
           <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -90,68 +127,422 @@
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
         <!-- Moon icon -->
-        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </button>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Canvas / Content -->
-  <main class="main-container">
-    <div class="editor-wrapper">
-      <div class="editor-card">
-        <textarea id="editor" class="text-editor" placeholder="Start typing your thoughts here..." spellcheck="false" aria-label="Text Editor Canvas"></textarea>
-      </div>
-    </div>
-  </main>
+    <!-- MIDDLE WORKSPACE WRAPPER -->
+    <div class="middle-workspace">
+      
+      <!-- LEFT TOOLBAR (Sidebar for design tools) -->
+      <aside class="left-sidebar">
+        <div class="tools-group">
+          <!-- Select/Pointer Tool -->
+          <button id="tool-select" class="tool-btn active" data-tool="select" title="Move & Resize Tool (V)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 15 13 20 20 17 21 12 14 9 17 5 3"></polygon>
+            </svg>
+            <span class="tool-tooltip">Pointer (V)</span>
+          </button>
+          
+          <div class="tool-category-divider"></div>
+          
+          <!-- Pencil Freehand -->
+          <button id="tool-pencil" class="tool-btn" data-tool="pencil" title="Pencil Tool (P)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span class="tool-tooltip">Pencil (P)</span>
+          </button>
+          
+          <!-- Brush Freehand -->
+          <button id="tool-brush" class="tool-btn" data-tool="brush" title="Brush Tool (B)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11l-6-6-9 9V20h6l9-9z"></path>
+              <path d="M9 14l3-3"></path>
+              <path d="M14 6l4 4"></path>
+              <path d="M21 21v-4"></path>
+            </svg>
+            <span class="tool-tooltip">Brush (B)</span>
+          </button>
 
-  <!-- Status Bar / Footer -->
-  <footer class="status-bar">
-    <div class="status-stats">
-      <div class="stat-item">
-        Words: <span id="stat-words">0</span>
-      </div>
-      <div class="stat-item">
-        Characters: <span id="stat-chars">0</span>
-      </div>
-      <div class="stat-item">
-        Lines: <span id="stat-lines">1</span>
-      </div>
-      <div class="stat-item" title="Estimated time to read">
-        Reading Time: <span id="stat-readtime">0 min</span>
-      </div>
+          <!-- Eraser -->
+          <button id="tool-eraser" class="tool-btn" data-tool="eraser" title="Eraser Tool (E)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 20H7L3 16C2 15 2 13 3 12L13 2C14 1 16 1 17 2L21 6C22 7 22 9 21 10L12 19L20 20Z"></path>
+              <path d="M17 14L11 8"></path>
+            </svg>
+            <span class="tool-tooltip">Eraser (E)</span>
+          </button>
+
+          <div class="tool-category-divider"></div>
+          
+          <!-- Rectangle Shape -->
+          <button id="tool-rect" class="tool-btn" data-tool="rect" title="Rectangle Tool (R)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            </svg>
+            <span class="tool-tooltip">Rectangle (R)</span>
+          </button>
+          
+          <!-- Circle Shape -->
+          <button id="tool-circle" class="tool-btn" data-tool="circle" title="Circle Tool (O)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            <span class="tool-tooltip">Circle (O)</span>
+          </button>
+
+          <!-- Triangle Shape -->
+          <button id="tool-triangle" class="tool-btn" data-tool="triangle" title="Triangle Tool (T)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20L12 4L21 20H3Z"></path>
+            </svg>
+            <span class="tool-tooltip">Triangle (T)</span>
+          </button>
+
+          <!-- Line Shape -->
+          <button id="tool-line" class="tool-btn" data-tool="line" title="Line Tool (L)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="19" x2="19" y2="5"></line>
+            </svg>
+            <span class="tool-tooltip">Line (L)</span>
+          </button>
+
+          <div class="tool-category-divider"></div>
+
+          <!-- Text Tool -->
+          <button id="tool-text" class="tool-btn" data-tool="text" title="Text Tool (X)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7"></polyline>
+              <line x1="9" y1="20" x2="15" y2="20"></line>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+            </svg>
+            <span class="tool-tooltip">Text (X)</span>
+          </button>
+
+          <!-- Image Upload -->
+          <button id="tool-image" class="tool-btn" title="Add Image (I)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="tool-tooltip">Insert Image (I)</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CANVAS VIEWPORT CONTAINER -->
+      <main class="canvas-viewport" id="viewport">
+        <!-- Interactive Canvas Wrapper -->
+        <div class="canvas-container" id="canvas-container-box">
+          <canvas id="paint-canvas"></canvas>
+        </div>
+        
+        <!-- Interactive Workspace Indicator (Coordinates / Hint) -->
+        <div class="workspace-status">
+          <span class="status-coord">X: 0px, Y: 0px</span>
+          <span class="status-hint">Hold Space + Drag to Pan | Ctrl + Scroll to Zoom</span>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR (Properties & Layers) -->
+      <aside class="right-sidebar">
+        <!-- TABS HEADER -->
+        <div class="sidebar-tabs">
+          <button id="tab-properties" class="tab-btn active" data-tab="properties">Design</button>
+          <button id="tab-layers" class="tab-btn" data-tab="layers">Layers</button>
+        </div>
+
+        <!-- TAB CONTENT: PROPERTIES PANEL -->
+        <div id="panel-properties" class="tab-content active">
+          
+          <!-- NO SELECTION / CANVAS PRESETS -->
+          <section id="section-canvas-props" class="props-section">
+            <h3 class="section-title">Canvas Settings</h3>
+            <div class="props-group">
+              <label for="canvas-width">Width</label>
+              <input type="number" id="canvas-width" value="800" min="100" max="4000">
+            </div>
+            <div class="props-group">
+              <label for="canvas-height">Height</label>
+              <input type="number" id="canvas-height" value="600" min="100" max="4000">
+            </div>
+            <div class="props-group">
+              <label for="canvas-bg">Background</label>
+              <div class="color-picker-input">
+                <input type="color" id="canvas-bg" value="#ffffff">
+                <input type="text" id="canvas-bg-hex" value="#ffffff" placeholder="#ffffff">
+              </div>
+            </div>
+            <div class="props-group">
+              <label>Preset Sizes</label>
+              <select id="canvas-preset" aria-label="Canvas Preset Sizes">
+                <option value="custom">Custom Size</option>
+                <option value="instagram-post">Instagram Post (1080 x 1080)</option>
+                <option value="instagram-story">Instagram Story (1080 x 1920)</option>
+                <option value="youtube-thumbnail">YouTube Thumbnail (1280 x 720)</option>
+                <option value="facebook-cover">Facebook Cover (820 x 312)</option>
+                <option value="presentation">Presentation 16:9 (1920 x 1080)</option>
+                <option value="a4">A4 Print (794 x 1123)</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- SELECTION GENERAL PROPERTIES (Position, dimensions, rotation, opacity) -->
+          <section id="section-element-props" class="props-section" style="display: none;">
+            <h3 class="section-title">Geometry</h3>
+            <div class="grid-2col">
+              <div class="props-group">
+                <label for="elem-x">X Position</label>
+                <input type="number" id="elem-x" step="1">
+              </div>
+              <div class="props-group">
+                <label for="elem-y">Y Position</label>
+                <input type="number" id="elem-y" step="1">
+              </div>
+              <div class="props-group">
+                <label for="elem-w">Width</label>
+                <input type="number" id="elem-w" min="1" step="1">
+              </div>
+              <div class="props-group">
+                <label for="elem-h">Height</label>
+                <input type="number" id="elem-h" min="1" step="1">
+              </div>
+            </div>
+
+            <div class="grid-2col">
+              <div class="props-group">
+                <label for="elem-rotation">Rotation (°)</label>
+                <input type="number" id="elem-rotation" min="-360" max="360" value="0" step="1">
+              </div>
+              <div class="props-group">
+                <label for="elem-opacity">Opacity (%)</label>
+                <input type="range" id="elem-opacity" min="0" max="100" value="100">
+              </div>
+            </div>
+
+            <!-- Corner radius for Rectangles -->
+            <div class="props-group" id="group-rect-radius" style="display: none;">
+              <label for="elem-radius">Corner Radius</label>
+              <input type="range" id="elem-radius" min="0" max="100" value="0">
+            </div>
+
+            <!-- FILL CONTROL -->
+            <div class="properties-divider"></div>
+            <h3 class="section-title">Fill Style</h3>
+            <div class="props-group">
+              <label for="elem-fill-type">Fill Type</label>
+              <select id="elem-fill-type">
+                <option value="solid">Solid Color</option>
+                <option value="gradient">Linear Gradient</option>
+                <option value="none">No Fill</option>
+              </select>
+            </div>
+            
+            <!-- Solid color fields -->
+            <div class="props-group" id="fill-solid-controls">
+              <label for="elem-fill-color">Fill Color</label>
+              <div class="color-picker-input">
+                <input type="color" id="elem-fill-color" value="#6366f1">
+                <input type="text" id="elem-fill-color-hex" value="#6366f1" placeholder="#ffffff">
+              </div>
+            </div>
+
+            <!-- Gradient color controls -->
+            <div id="fill-gradient-controls" style="display: none;">
+              <div class="grid-2col">
+                <div class="props-group">
+                  <label for="elem-fill-grad1">Color Stop 1</label>
+                  <input type="color" id="elem-fill-grad1" value="#6366f1">
+                </div>
+                <div class="props-group">
+                  <label for="elem-fill-grad2">Color Stop 2</label>
+                  <input type="color" id="elem-fill-grad2" value="#8b5cf6">
+                </div>
+              </div>
+              <div class="props-group">
+                <label for="elem-fill-grad-angle">Gradient Angle (°)</label>
+                <input type="range" id="elem-fill-grad-angle" min="0" max="360" value="90">
+              </div>
+            </div>
+
+            <!-- STROKE CONTROL -->
+            <div class="properties-divider"></div>
+            <h3 class="section-title">Stroke Style</h3>
+            <div class="props-group">
+              <label for="elem-stroke-color">Stroke Color</label>
+              <div class="color-picker-input">
+                <input type="color" id="elem-stroke-color" value="#000000">
+                <input type="text" id="elem-stroke-color-hex" value="#000000" placeholder="#ffffff">
+              </div>
+            </div>
+            <div class="props-group">
+              <label for="elem-stroke-width">Stroke Width</label>
+              <input type="range" id="elem-stroke-width" min="0" max="50" value="2">
+            </div>
+
+            <!-- TEXT OPTIONS (Visible only for Text nodes) -->
+            <div id="section-text-props" style="display: none;">
+              <div class="properties-divider"></div>
+              <h3 class="section-title">Typography</h3>
+              <div class="props-group">
+                <label for="elem-text-content">Text Content</label>
+                <textarea id="elem-text-content" rows="2" placeholder="Text here..."></textarea>
+              </div>
+              <div class="props-group">
+                <label for="elem-font-family">Font Family</label>
+                <select id="elem-font-family">
+                  <option value="Outfit">Outfit</option>
+                  <option value="Inter">Inter</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Courier New">Courier New</option>
+                  <option value="Georgia">Georgia</option>
+                </select>
+              </div>
+              <div class="props-group">
+                <label for="elem-font-size">Font Size</label>
+                <input type="number" id="elem-font-size" min="8" max="200" value="24">
+              </div>
+              <div class="props-group font-decorations">
+                <button id="btn-text-bold" class="btn btn-toggle" title="Bold"><strong>B</strong></button>
+                <button id="btn-text-italic" class="btn btn-toggle" title="Italic"><em>I</em></button>
+                <button id="btn-text-underline" class="btn btn-toggle" title="Underline"><ins>U</ins></button>
+              </div>
+            </div>
+
+            <!-- IMAGE NODES (Actions) -->
+            <div id="section-image-props" style="display: none;">
+              <div class="properties-divider"></div>
+              <h3 class="section-title">Image Actions</h3>
+              <button id="btn-image-reset" class="btn btn-secondary w-full">Reset Aspect Ratio</button>
+            </div>
+          </section>
+
+          <!-- MULTI SELECTION HEADER -->
+          <section id="section-multi-props" class="props-section" style="display: none;">
+            <h3 class="section-title">Multiple Selection</h3>
+            <div class="props-info">
+              <span id="multi-count">0 items selected</span>
+            </div>
+            <div class="properties-divider"></div>
+            <h3 class="section-title">Alignment Actions</h3>
+            <div class="align-grid">
+              <button id="btn-align-left" class="btn" title="Align Left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="2" x2="3" y2="22"/><rect x="7" y="5" width="14" height="6" rx="1"/><rect x="7" y="13" width="10" height="6" rx="1"/></svg>
+              </button>
+              <button id="btn-align-center" class="btn" title="Align Horizontally Center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><rect x="5" y="5" width="14" height="6" rx="1"/><rect x="7" y="13" width="10" height="6" rx="1"/></svg>
+              </button>
+              <button id="btn-align-right" class="btn" title="Align Right">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="2" x2="21" y2="22"/><rect x="3" y="5" width="14" height="6" rx="1"/><rect x="7" y="13" width="10" height="6" rx="1"/></svg>
+              </button>
+              <button id="btn-align-top" class="btn" title="Align Top">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="3" x2="22" y2="3"/><rect x="5" y="7" width="6" height="14" rx="1"/><rect x="13" y="7" width="6" height="10" rx="1"/></svg>
+              </button>
+              <button id="btn-align-middle" class="btn" title="Align Vertically Center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><rect x="5" y="5" width="6" height="14" rx="1"/><rect x="13" y="7" width="6" height="10" rx="1"/></svg>
+              </button>
+              <button id="btn-align-bottom" class="btn" title="Align Bottom">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="21" x2="22" y2="21"/><rect x="5" y="3" width="6" height="14" rx="1"/><rect x="13" y="7" width="6" height="10" rx="1"/></svg>
+              </button>
+            </div>
+            
+            <div class="properties-divider"></div>
+            <h3 class="section-title">Grouping</h3>
+            <div class="grid-2col">
+              <button id="btn-group-delete" class="btn btn-danger w-full">Delete All</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB CONTENT: LAYERS PANEL -->
+        <div id="panel-layers" class="tab-content">
+          <!-- Layer actions (Reorder buttons) -->
+          <div class="layer-actions">
+            <button id="layer-to-front" class="btn btn-icon" title="Bring to Front">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </button>
+            <button id="layer-forward" class="btn btn-icon" title="Bring Forward">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <button id="layer-backward" class="btn btn-icon" title="Send Backward">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <button id="layer-to-back" class="btn btn-icon" title="Send to Back">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22l10-5-10-5-10 5 10 5zM2 7l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </button>
+          </div>
+
+          <!-- The actual list of layers -->
+          <div id="layers-list" class="layers-list">
+            <!-- Layers will be populated dynamically -->
+            <div class="layers-empty">No layers yet. Start drawing!</div>
+          </div>
+        </div>
+      </aside>
+
     </div>
 
-    <div class="status-info">
-      <div id="autosave-badge" class="autosave-badge">
-        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        <span>Autosaved</span>
+  </div>
+
+  <!-- MODALS OVERLAYS -->
+  
+  <!-- 1. SAVE/LOAD DIALOG -->
+  <div id="modal-save" class="modal-overlay">
+    <div class="modal-card">
+      <h2 class="modal-title">Save Project</h2>
+      <div class="modal-body">
+        <p>Save your current design to browse storage or download as a project file.</p>
+        <div class="props-group">
+          <label for="save-project-name">Project Name</label>
+          <input type="text" id="save-project-name" value="My Awesome Design">
+        </div>
       </div>
-      <div class="status-mode">
-        Press <kbd>Ctrl+S</kbd> to save
+      <div class="modal-actions">
+        <button id="btn-save-close" class="btn">Cancel</button>
+        <button id="btn-save-download" class="btn btn-secondary">Download File</button>
+        <button id="btn-save-local" class="btn btn-primary">Save to Browser</button>
       </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- 2. CANVAS CREATOR OVERLAY -->
+  <div id="modal-new-canvas" class="modal-overlay">
+    <div class="modal-card">
+      <h2 class="modal-title">New Canvas</h2>
+      <div class="modal-body">
+        <div class="props-group">
+          <label for="new-canvas-width">Width (px)</label>
+          <input type="number" id="new-canvas-width" value="800">
+        </div>
+        <div class="props-group">
+          <label for="new-canvas-height">Height (px)</label>
+          <input type="number" id="new-canvas-height" value="600">
+        </div>
+        <div class="props-group">
+          <label for="new-canvas-bg">Canvas Color</label>
+          <input type="color" id="new-canvas-bg" value="#ffffff">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-new-close" class="btn">Cancel</button>
+        <button id="btn-new-create" class="btn btn-primary">Create Canvas</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container"></div>
 
-  <!-- Custom Confirmation Dialog Box -->
-  <div id="confirm-modal" class="modal-overlay">
-    <div class="modal-card">
-      <h2 class="modal-title" id="modal-title">Unsaved Changes</h2>
-      <div class="modal-body" id="modal-message">
-        You have unsaved changes in your document. Are you sure you want to discard them?
-      </div>
-      <div class="modal-actions">
-        <button id="modal-cancel-btn" class="btn">Cancel</button>
-        <button id="modal-confirm-btn" class="btn btn-primary">Discard</button>
-      </div>
-    </div>
-  </div>
+  <!-- Font Loader Preloading elements (Ensures standard fonts load on Canvas without flash) -->
+  <div style="font-family: 'Outfit'; font-weight: 400; opacity: 0; position: absolute; pointer-events: none;">.</div>
+  <div style="font-family: 'Inter'; font-weight: 400; opacity: 0; position: absolute; pointer-events: none;">.</div>
 
   <script src="app.js"></script>
 </body>
